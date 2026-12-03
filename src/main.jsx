@@ -17,6 +17,8 @@ import './assets/css/wp-heading.css';
 import './assets/css/wp-paragraph.css';
 import './assets/css/wp-table.css';
 import './assets/css/inline.css';
+import './assets/css/agenda.css';
+import './assets/css/pages.css';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
