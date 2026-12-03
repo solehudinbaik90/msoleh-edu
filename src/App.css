@@ -1,0 +1,27 @@
+/* Tambahan khusus versi React (di luar CSS tema asli) */
+html { scroll-behavior: smooth; }
+img { max-width: 100%; height: auto; }
+
+/* Lightbox galeri */
+.rl-lightbox {
+  position: fixed; inset: 0; z-index: 200000; background: rgba(0, 0, 0, .9);
+  display: flex; align-items: center; justify-content: center; cursor: zoom-out;
+}
+.rl-lightbox img { max-width: 92vw; max-height: 88vh; object-fit: contain; border-radius: 6px; cursor: default; }
+.rl-lightbox button {
+  position: absolute; background: rgba(255, 255, 255, .12); color: #fff; border: 0; cursor: pointer;
+  width: 44px; height: 44px; border-radius: 50%; font-size: 28px; line-height: 1;
+}
+.rl-lightbox button:hover { background: rgba(255, 255, 255, .25); }
+.rl-close { top: 16px; right: 16px; }
+.rl-nav { top: 50%; transform: translateY(-50%); }
+.rl-prev { left: 16px; }
+.rl-next { right: 16px; }
+
+/* Tombol "Load More" */
+.masonry-load-more { text-align: center; margin: 20px 0 40px; }
+.masonry-load-more .button { cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+
+/* Link tak berhref (menu off-canvas/heading) */
+.slideout-menu li.spacer a { cursor: default; }
+a[role='button'] { cursor: pointer; }
