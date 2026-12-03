@@ -9,6 +9,8 @@ import { AgendaRelated } from '../components/AgendaCard';
 import Icon from '../components/Icon';
 import NotFound from './NotFound';
 
+// Struktur sama dengan template single-agenda tema asli:
+// kiri (65%) = gambar, meta, isi, share | kanan (35%, sticky) = Agenda Lainnya
 export default function AgendaDetail() {
   const { slug } = useParams();
   const { data: a, loading } = useAsync(() => getAgenda(slug), [slug]);
@@ -19,20 +21,33 @@ export default function AgendaDetail() {
   if (!a) return <NotFound />;
 
   return (
-    <article id={`agenda-${a.slug}`} className="has-post-thumbnail">
-      <div className="gb-element-633381d6">
-        {a.image && <figure className="gb-element-016a7a36"><img className="gb-media-d3775fc7" src={a.image} alt={a.title} /></figure>}
-        <div className="gb-element-d4761903">
-          <p className="gb-text-7a944900"><span className="gb-shape"><Icon name="calendar" /></span><span className="gb-text">{a.dateLong}</span></p>
-          <p className="gb-text-df43e613"><span className="gb-shape"><Icon name="clock" /></span><span className="gb-text">{a.time}</span></p>
-          <p className="gb-text-14165d5f"><span className="gb-shape"><Icon name="pin" /></span><span className="gb-text">{a.place}</span></p>
+    <article id={`agenda-${a.slug}`} className="dynamic-content-template agenda type-agenda status-publish has-post-thumbnail hentry">
+      <div className="gb-element-d0d30611 gb_wrapper">
+        <div className="gb-element-030513dc">
+          {a.image && (
+            <figure className="gb-element-a4a16c1a">
+              <img className="gb-media-d3775fc7" alt={a.title} src={a.image} />
+            </figure>
+          )}
+          <div className="gb-element-75840325">
+            <p className="gb-text-7a944900"><span className="gb-shape"><Icon name="calendar" /></span><span className="gb-text">{a.dateLong}</span></p>
+            <p className="gb-text-df43e613"><span className="gb-shape"><Icon name="clock" /></span><span className="gb-text">{a.time}</span></p>
+            <p className="gb-text-14165d5f"><span className="gb-shape"><Icon name="pin" /></span><span className="gb-text">{a.place}</span></p>
+          </div>
+          <HtmlContent className="dynamic-entry-content" html={a.content} />
+          <div><ShareButtons title={a.title} path={`/agenda/${a.slug}`} /></div>
         </div>
-        <HtmlContent html={a.content} />
-        <div><ShareButtons title={a.title} path={`/agenda/${a.slug}`} /></div>
-        <div className="gb-element-91376ea5">
-          <div className="module-title gb-element-b4ff1557 module_title"><h2 className="gb-text gb-text-4198a380">Agenda Lainnya</h2></div>
-          <div className="show-future exclude-current">
-            <div className="gb-looper-227a09a9">{all?.filter((x) => x.slug !== a.slug).map((x) => <AgendaRelated key={x.slug} item={x} />)}</div>
+
+        <div className="gb-element-db4ccbfb">
+          <div className="gb-element-0852c301">
+            <div>
+              <div className="module-title gb-element-b4ff1557 module_title"><h2 className="gb-text gb-text-4198a380">Agenda Lainnya</h2></div>
+              <div className="show-future exclude-current">
+                <div className="gb-looper-227a09a9">
+                  {all?.filter((x) => x.slug !== a.slug).map((x) => <AgendaRelated key={x.slug} item={x} />)}
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
