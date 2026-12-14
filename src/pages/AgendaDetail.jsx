@@ -2,6 +2,7 @@ import { useParams } from 'react-router-dom';
 import useAsync from '../hooks/useAsync';
 import useBodyClass from '../hooks/useBodyClass';
 import useDocumentTitle from '../hooks/useDocumentTitle';
+import usePageHeader from '../hooks/usePageHeader';
 import { getAgenda, getAgendaList } from '../services/api';
 import HtmlContent from '../components/HtmlContent';
 import ShareButtons from '../components/ShareButtons';
@@ -17,6 +18,7 @@ export default function AgendaDetail() {
   const { data: all } = useAsync(getAgendaList);
   useBodyClass('wp-singular agenda-template-default single single-agenda post-image-above-header featured-image-active');
   useDocumentTitle(a?.title);
+  usePageHeader(a?.title);
   if (loading) return null;
   if (!a) return <NotFound />;
 

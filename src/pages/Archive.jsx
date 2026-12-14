@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom';
 import useAsync from '../hooks/useAsync';
 import useBodyClass from '../hooks/useBodyClass';
 import useDocumentTitle from '../hooks/useDocumentTitle';
+import usePageHeader from '../hooks/usePageHeader';
 import useInfiniteScroll from '../hooks/useInfiniteScroll';
 import { getPostsByCategory, getPostsByTag, getCategoryLabel, getTagLabel } from '../services/api';
 import { SITE } from '../data/site';
@@ -29,6 +30,8 @@ export default function Archive({ type }) {
       : `archive ${type} ${type}-${slug} post-image-below-header generate-columns-activated infinite-scroll`
   );
   useDocumentTitle(label);
+  const heading = type === 'tag' ? data?.[0]?.tags.find((t) => t.slug === slug)?.name || label : label;
+  usePageHeader(heading);
 
   const total = data ? Math.max(1, Math.ceil(data.length / per)) : 1;
   const loaded = page + extra;
