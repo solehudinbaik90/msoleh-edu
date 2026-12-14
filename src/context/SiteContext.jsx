@@ -7,13 +7,12 @@ const SiteContext = createContext(null);
 export function SiteProvider({ children }) {
   const [promoVisible, setPromoVisible] = useState(SITE.showPromoBar);
   const [offcanvasOpen, setOffcanvasOpen] = useState(false);
-  const [lightbox, setLightbox] = useState(null); // { images: [], index }
+  const [lightbox, setLightbox] = useState(null);
+  const [pageHeader, setPageHeader] = useState(null);
   const { pathname } = useLocation();
 
-  // tutup off-canvas ketika pindah halaman
   useEffect(() => setOffcanvasOpen(false), [pathname]);
 
-  // kunci scroll saat off-canvas / lightbox terbuka + ESC
   useEffect(() => {
     document.body.style.overflow = offcanvasOpen || lightbox ? 'hidden' : '';
     const onKey = (e) => {
@@ -33,12 +32,14 @@ export function SiteProvider({ children }) {
       offcanvasOpen,
       openOffcanvas: () => setOffcanvasOpen(true),
       closeOffcanvas: () => setOffcanvasOpen(false),
+      pageHeader,
+      setPageHeader,
       lightbox,
       openLightbox: (images, index = 0) => setLightbox({ images, index }),
       closeLightbox: () => setLightbox(null),
       setLightboxIndex: (index) => setLightbox((l) => (l ? { ...l, index } : l)),
     }),
-    [promoVisible, offcanvasOpen, lightbox]
+    [promoVisible, offcanvasOpen, lightbox, pageHeader]
   );
   return <SiteContext.Provider value={value}>{children}</SiteContext.Provider>;
 }
