@@ -8,7 +8,7 @@ import { SITE } from '../data/site';
 export function HeroSlider({ posts }) {
   const ref = useSplide(
     { type: 'loop', autoplay: true, interval: 2500, perPage: 1, perMove: 1, gap: '0px', arrows: false, pagination: true,
-      breakpoints: { 1024: { perPage: 1 }, 767: { autoplay: false, perPage: 1 } } },
+      breakpoints: { 1024: { perPage: 1 }, 767: { perPage: 1 } } },
     [posts.length]
   );
   return (
