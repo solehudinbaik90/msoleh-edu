@@ -8,6 +8,8 @@ import { GuruRelated } from '../components/GuruCard';
 import Icon from '../components/Icon';
 import NotFound from './NotFound';
 
+const HEADER_IMAGE = '/uploads/2026/06/sam8.webp';
+
 export default function GuruDetail() {
   const { slug } = useParams();
   const { data: g, loading } = useAsync(() => getGuru(slug), [slug]);
@@ -18,9 +20,9 @@ export default function GuruDetail() {
   if (!g) return <NotFound />;
 
   return (
-    <article id={`guru-${g.slug}`} className="has-post-thumbnail">
-      <div className="gb-element-23d7aa24" />
-      <div className="gb-element-c2f7ad64">
+    <article id={`guru-${g.slug}`} className="dynamic-content-template guru type-guru status-publish has-post-thumbnail hentry">
+      <div className="gb-element-23d7aa24" style={{ '--inline-bg-image': `url(${HEADER_IMAGE})` }} />
+      <div className="gb-element-c2f7ad64 gb_wrapper">
         <div className="gb-element-c5c345a5">
           <div className="gb-element-28c4accf">
             <img className="gb-media-e3d24860" src={g.image} alt={g.name} />
@@ -31,7 +33,7 @@ export default function GuruDetail() {
             <p className="gb-headline gb-headline-3cc1e041 gb-headline-text">{g.role}</p>
           </div>
         </div>
-        <HtmlContent html={g.content} />
+        <HtmlContent className="dynamic-entry-content" html={g.content} />
         <div className="gb-element-91376ea5">
           <div className="module-title gb-element-b4ff1557 module_title"><h2 className="gb-text gb-text-4198a380">Guru Lainnya</h2></div>
           <div className="exclude-current">
