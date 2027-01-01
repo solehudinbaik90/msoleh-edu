@@ -10,6 +10,9 @@ export default function HtmlContent({ html, className = '', as: Tag = 'div' }) {
     const a = e.target.closest('a');
     if (a) {
       const href = a.getAttribute('href');
+      const isFileDownload =
+        a.hasAttribute('download') ||
+        (href && /\.(pdf|docx?|xlsx?|pptx?|zip|rar|csv|txt)$/i.test(href.split('?')[0]));
       if (href && href.startsWith('/') && !a.target) {
         e.preventDefault();
         navigate(href);
